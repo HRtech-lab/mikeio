@@ -154,3 +154,28 @@ pda = mikeio.DataArray(
 pda.plot();
 ```
 
+For a different coordinate reference system, pass a MIKE projection name or a
+Well-Known Text (WKT) string as `projection`. Use `"NON-UTM"` for a local
+grid without a georeferenced coordinate system.
+
+If you know the EPSG code, `CRS.from_epsg()` creates a MIKE-compatible
+projection string. This conversion requires the optional `pyproj` package.
+
+```{python}
+#| eval: false
+from mikeio.spatial.crs import CRS
+
+projection = CRS.from_epsg(32632).projection_string
+grid = mikeio.Grid2D(
+    x0=337100.0, dx=10000.0, nx=3,
+    y0=6122900.0, dy=10000.0, ny=4,
+    projection=projection,
+)
+```
+
+If you already have a `pyproj.CRS`, use
+`CRS.from_pyproj(pyproj_crs).projection_string`. When exporting WKT directly
+from pyproj, use `pyproj_crs.to_wkt(version="WKT1_ESRI")` to match the format
+used by MIKE IO's conversion. Set the grid origin and spacing in the units of
+the chosen CRS. Setting `projection` labels the grid coordinates and does not
+reproject them.
