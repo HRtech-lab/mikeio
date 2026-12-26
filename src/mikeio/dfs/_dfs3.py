@@ -178,7 +178,8 @@ class Dfs3(_Dfs123):
         time: int, str, datetime, pd.TimeStamp, sequence, slice or pd.DatetimeIndex, optional
             Read only selected time steps, by default None (=all)
         area: tuple[float, float, float, float], optional
-            Read only data within the specified rectangular area (x0, x1, y0, y1)
+            Spatial subsetting is not implemented for Dfs3. Passing an area
+            raises NotImplementedError. Leave this argument as None.
         keepdims: bool, optional
             When reading a single time step or a single layer only,
             should the singleton dimension be kept
