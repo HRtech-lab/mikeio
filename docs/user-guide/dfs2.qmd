@@ -103,6 +103,29 @@ Data arrays must have shape `(n_timesteps, ny, nx)` for time-varying data or `(n
 
 For complete examples of converting external data to dfs2, see [Dfs2-Bathymetry](../examples/dfs2/bathy.qmd) (NetCDF → static dfs2) and [Dfs2-GFS](../examples/dfs2/gfs.qmd) (NetCDF → multi-item time-varying dfs2).
 
+### Projections
+
+Choose a projection that matches your grid coordinates. Use `"LONG/LAT"` for
+longitude and latitude in degrees or a MIKE abbreviation such as `"UTM-32"`
+for projected coordinates. Use `"NON-UTM"` for a local grid with no geographic
+reference. Setting `projection` does not transform the coordinates.
+
+If you know the EPSG code, install `pyproj` and use `CRS` to generate the
+projection string. For example, for WGS 84 / UTM zone 32N:
+
+```{python}
+from mikeio.spatial.crs import CRS
+
+projection = CRS.from_epsg(32632).projection_string
+assert CRS(projection).to_epsg() == 32632
+```
+
+You can pass `projection=projection` to `mikeio.Grid2D` in the projected
+example below. If you already have a `pyproj.CRS` object named `crs`, use
+`CRS.from_pyproj(crs).projection_string` or pass the full WKT string from
+`crs.to_wkt(version="WKT1_ESRI")`. MIKE expects the ESRI dialect of WKT1
+rather than the default WKT2.
+
 ### Geographic coordinates
 
 ```{python}
