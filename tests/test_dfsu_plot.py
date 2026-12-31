@@ -201,7 +201,8 @@ def test_plot_vertical_transect() -> None:
 def test_plot_point_spectrum() -> None:
     # directional spectra
     da = mikeio.read("tests/testdata/spectra/line_dir_spectra.dfsu")[0]
-    da.isel(node=4).plot()
+    ax = da.isel(node=4).plot()
+    assert isinstance(ax.xaxis.get_major_locator(), mpl.ticker.AutoLocator)
 
     # frequency spectra
     da2 = mikeio.read("tests/testdata/spectra/line_freq_spectra.dfsu")[0]
