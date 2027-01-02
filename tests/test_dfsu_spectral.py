@@ -428,6 +428,17 @@ def test_calc_Hm0_from_spectrum_area(dfsu_area: DfsuSpectral) -> None:
     assert np.max(Hm0) == pytest.approx(1.78410078776)
 
 
+def test_direction_spectrum_preserves_tick_locator(dfsu_pt: DfsuSpectral) -> None:
+    spectrum = dfsu_pt.read(time=0)[0].isel(frequency=3)
+    fig, ax = plt.subplots()
+    try:
+        locator = ax.xaxis.get_major_locator()
+        spectrum.plot(ax=ax)
+        assert ax.xaxis.get_major_locator() is locator
+    finally:
+        plt.close(fig)
+
+
 def test_plot_spectrum(dfsu_pt: DfsuSpectral) -> None:
     dfs = dfsu_pt
     ds = dfs.read(time=0)
