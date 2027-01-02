@@ -154,3 +154,26 @@ pda = mikeio.DataArray(
 pda.plot();
 ```
 
+### Rotated grids
+
+For a rotated grid, set `origin` to the projected coordinates of the centre
+of the first cell and `orientation` to the rotation angle in degrees.
+The grid's x and y coordinates are then local offsets starting at zero.
+Reuse the elevation data above without rotating the array itself.
+
+```{python}
+rotated = mikeio.Grid2D(
+    origin=(337100.0, 6122900.0),
+    orientation=30.0,
+    dx=10000.0, nx=3,
+    dy=10000.0, ny=4,
+    projection="UTM-32",
+)
+elevation = mikeio.DataArray(data, geometry=rotated, time=pda.time, item=pda.item)
+elevation.to_dfs("rotated.dfs2")
+
+result = mikeio.read("rotated.dfs2")
+np.testing.assert_allclose(result.geometry.origin, rotated.origin, rtol=0, atol=1e-3)
+np.testing.assert_allclose(result.geometry.orientation, rotated.orientation)
+np.testing.assert_allclose(result[0].values, data)
+```
